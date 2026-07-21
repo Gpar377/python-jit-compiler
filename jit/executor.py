@@ -17,11 +17,10 @@ if sys.platform == 'win32':
             raise MemoryError("VirtualAlloc executable memory allocation failed.")
         return ptr
 
-    def execute_code(ptr, arg1=0, arg2=0):
+    def get_executable_func(ptr):
         # Define C-callable prototype: int64_t func(int64_t, int64_t)
         func_type = ctypes.CFUNCTYPE(ctypes.c_int64, ctypes.c_int64, ctypes.c_int64)
-        func = func_type(ptr)
-        return func(arg1, arg2)
+        return func_type(ptr)
 
 else:
     import mmap
@@ -33,10 +32,9 @@ else:
         ptr = ctypes.cast(ctypes.c_char_p.from_buffer(mem), ctypes.c_void_p).value
         return ptr, mem
 
-    def execute_code(ptr, arg1=0, arg2=0):
+    def get_executable_func(ptr):
         func_type = ctypes.CFUNCTYPE(ctypes.c_int64, ctypes.c_int64, ctypes.c_int64)
-        func = func_type(ptr)
-        return func(arg1, arg2)
+        return func_type(ptr)
 
 class JITCompiler:
     def __init__(self):
@@ -46,7 +44,7 @@ class JITCompiler:
         size = len(machine_code)
         ptr = allocate_executable_memory(size)
         ctypes.memmove(ptr, machine_code, size)
-        return ptr
+        return get_executable_func(ptr)
 
     def run_compiled(self, ptr, arg1=0, arg2=0):
         return execute_code(ptr, arg1, arg2)

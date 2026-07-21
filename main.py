@@ -49,7 +49,7 @@ def main():
     print(f"Speedup Factor: {speedup:.2f}x faster!")
 
     print("==================================================")
-    print("ALL JIT COMPILER VERIFICATIONS COMPLETED! 🎉")
+    print("ALL JIT COMPILER VERIFICATIONS COMPLETED SUCCESSFULLY!")
     print("==================================================")
 
 if __name__ == "__main__":

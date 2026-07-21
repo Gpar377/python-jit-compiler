@@ -52,9 +52,9 @@ def jit_compile(func):
 
     executor = JITCompiler()
     # Compile and allocate machine code in executable memory page ONCE at decoration time
-    ptr = executor.compile_and_allocate(machine_code)
+    jit_func = executor.compile_and_allocate(machine_code)
 
     def wrapper(a, b):
-        return executor.run_compiled(ptr, a, b)
+        return jit_func(a, b)
 
     return wrapper
