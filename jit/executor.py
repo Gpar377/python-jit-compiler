@@ -4,12 +4,15 @@ import ctypes
 # Operating system memory allocation wrappers
 if sys.platform == 'win32':
     kernel32 = ctypes.windll.kernel32
+    kernel32.VirtualAlloc.restype = ctypes.c_void_p
+    kernel32.VirtualAlloc.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong, ctypes.c_ulong]
+    
     MEM_COMMIT = 0x1000
     MEM_RESERVE = 0x2000
     PAGE_EXECUTE_READWRITE = 0x40
 
     def allocate_executable_memory(size):
-        ptr = kernel32.VirtualAlloc(None, ctypes.c_size_t(size), MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE)
+        ptr = kernel32.VirtualAlloc(None, size, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE)
         if not ptr:
             raise MemoryError("VirtualAlloc executable memory allocation failed.")
         return ptr
