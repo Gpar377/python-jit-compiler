@@ -42,13 +42,15 @@ class JITCompiler:
     def __init__(self):
         pass
 
-    def compile_and_run(self, machine_code, arg1=0, arg2=0):
+    def compile_and_allocate(self, machine_code):
         size = len(machine_code)
         ptr = allocate_executable_memory(size)
-
-        # Copy machine byte buffer into executable memory page
         ctypes.memmove(ptr, machine_code, size)
+        return ptr
 
-        # Call dynamically compiled function
-        result = execute_code(ptr, arg1, arg2)
-        return result
+    def run_compiled(self, ptr, arg1=0, arg2=0):
+        return execute_code(ptr, arg1, arg2)
+
+    def compile_and_run(self, machine_code, arg1=0, arg2=0):
+        ptr = self.compile_and_allocate(machine_code)
+        return self.run_compiled(ptr, arg1, arg2)

@@ -51,8 +51,10 @@ def jit_compile(func):
     machine_code = asm.get_code()
 
     executor = JITCompiler()
+    # Compile and allocate machine code in executable memory page ONCE at decoration time
+    ptr = executor.compile_and_allocate(machine_code)
 
     def wrapper(a, b):
-        return executor.compile_and_run(machine_code, a, b)
+        return executor.run_compiled(ptr, a, b)
 
     return wrapper
