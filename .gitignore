@@ -1,0 +1,21 @@
+# Bytecode, compiled files and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Shared libraries and executables
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+
+# Environment and IDE
+.venv/
+env/
+venv/
+.vscode/
+.idea/
+.DS_Store
